@@ -19,7 +19,6 @@ class CheckUserOnboarding
     public function handle(array $payload, User $user): bool
     {
         $callbackData = $payload['callback_query']['data'] ?? '';
-       
         $isOnboardingCallback = str_starts_with($callbackData, 'onboard_lang_');
         // || str_starts_with($callbackData, 'onboard_prog_')
         // || str_starts_with($callbackData, 'select_degree_')

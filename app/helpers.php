@@ -45,3 +45,36 @@ if (! function_exists('log_rbac')) {
         ], $context));
     }
 }
+
+if (! function_exists('local_dd')) {
+    /**
+     * Die and dump variables ONLY in the local environment.
+     * In production (server), this function is completely ignored and will not stop execution.
+     *
+     * Example:
+     *   local_dd($callbackData, $user);
+     */
+    function local_dd(...$vars): void
+    {
+        if (app()->isLocal()) {
+            dd(...$vars);
+        }
+    }
+}
+
+if (! function_exists('local_dump')) {
+    /**
+     * Dump variables without halting execution ONLY in the local environment.
+     * In production (server), this function is completely ignored.
+     *
+     * Example:
+     *   local_dump($payload);
+     */
+    function local_dump(...$vars): void
+    {
+        if (app()->isLocal()) {
+            dump(...$vars);
+        }
+    }
+}
+
