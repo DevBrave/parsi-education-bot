@@ -43,7 +43,11 @@ Route::middleware(['auth', IsAdmin::class])->prefix('admin')->group(function () 
     Route::put('/bot-access', [BotAccessController::class, 'update'])->name('admin.bot-access.update');
     Route::resource('announcements', AnnouncementAdminController::class)->names('admin.announcements');
     Route::post('/announcements/{announcement}/test', [AnnouncementAdminController::class, 'testSend'])->name('admin.announcements.test');
+    Route::get('/announcements/{announcement}/select-users', [AnnouncementAdminController::class, 'selectUsers'])->name('admin.announcements.select-users');
+    Route::post('/announcements/{announcement}/select-users', [AnnouncementAdminController::class, 'selectUser'])->name('admin.announcements.select-user');
+    Route::post('/announcements/{announcement}/review', [AnnouncementAdminController::class, 'review'])->name('admin.announcements.review');
     Route::post('/announcements/{announcement}/queue', [AnnouncementAdminController::class, 'queue'])->name('admin.announcements.queue');
+    Route::post('/announcements/{announcement}/deliveries/{delivery}/retry', [AnnouncementAdminController::class, 'retry'])->name('admin.announcements.retry');
 
     // 1. Resources
     Route::get('/resources', [ResourceAdminController::class, 'index'])->name('admin.resources.index');
