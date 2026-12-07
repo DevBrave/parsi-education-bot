@@ -74,12 +74,14 @@ class TelegramService
 
     public function sendAnnouncement(User $recipient, Announcement $announcement): Response
     {
-        $keyboard = $announcement->include_menu_button ? [
-            'inline_keyboard' => [[[
-                'text' => __('bot.menu.open_menu', [], $recipient->preferred_language ?? 'en'),
-                'callback_data' => 'open_main_menu',
-            ]]],
-        ] : null;
+        $keyboard = null;
+        if ($announcement->include_menu_button) {
+            $action = $announcement->button_url
+                ? ['url' => $announcement->button_url]
+                : ['callback_data' => 'open_main_menu'];
+            $text = $announcement->button_text ?? __('bot.menu.open_menu', [], $recipient->preferred_language ?? 'en');
+            $keyboard = ['inline_keyboard' => [[['text' => $text] + $action]]];
+        }
 
         return $this->sendMessage($recipient->telegram_user_id, e($announcement->message), $keyboard);
     }
